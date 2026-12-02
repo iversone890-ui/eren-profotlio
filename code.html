@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eren Iverson — AI Workflow &amp; Automation Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#0B0D10',
+        'electric-blue-tint': '#002E6A',
+        'on-electric-blue-tint': '#D8E2FF',
+        'emerald-status': '#10B981',
+        'on-emerald-status': '#002113',
+        'emerald-status-tint': '#003824',
+        'on-emerald-status-tint': '#6FFBBE',
+        'surface': '#0B0D10',
+        'on-surface': '#F4F6F8',
+        'surface-container': '#14171D',
+        'on-surface-container': '#F4F6F8',
+        'surface-container-high': '#1B1F27',
+        'on-surface-container-high': '#F4F6F8',
+        'on-surface-muted': '#9BA1AE',
+        'outline': '#232832',
+        'outline-strong': '#323947',
+        'primary': '#3B82F6',
+        'on-primary': '#0B0D10',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .node-grid-bg {
+      background-image: radial-gradient(circle, #232832 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-blue-tint selection:text-on-electric-blue-tint">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm">
+          <span class="w-8 h-8 rounded bg-surface-container border border-outline flex items-center justify-center text-electric-blue" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="3.5" cy="8" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+              <circle cx="12.5" cy="4" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+              <circle cx="12.5" cy="12" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M5.5 8H8.5L10.5 4.5M8.5 8L10.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Eren Iverson</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#systems" class="font-body text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm">
+            <span data-design-text-token="label-lg">Systems</span>
+          </a>
+          <a href="#process" class="font-body text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm">
+            <span data-design-text-token="label-lg">Process</span>
+          </a>
+          <a href="#stack" class="font-body text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm">
+            <span data-design-text-token="label-lg">Stack</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-on-electric-blue font-body hover:bg-on-electric-blue-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Book an Audit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-page-margin pt-16 pb-20 md:pt-24 md:pb-24 border-b border-outline">
+        <div class="max-w-4xl flex flex-col items-start gap-gutter-lg">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-emerald-status-tint border border-emerald-status text-on-emerald-status-tint">
+            <span class="w-2 h-2 rounded-full bg-emerald-status shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Available for Automation Builds &amp; Retainers</span>
+          </span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">I build AI &amp; workflow automations that eliminate repetitive ops.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-2xl">I connect Make.com, Google Sheets, Telegram, OpenAI, and REST APIs into reliable, self-logging pipelines that run in seconds—not hours.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#systems" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-on-electric-blue font-body hover:bg-on-electric-blue-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore Built Systems</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-surface-container-high border border-outline text-on-surface font-body hover:border-outline-strong hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Discuss Your Workflow</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Automation Systems ("Systems") -->
+      <section id="systems" class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-16 md:py-section border-b border-outline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-blue uppercase tracking-wider">Production Case Studies</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Featured Automation Systems</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+            Real pipelines engineered for speed, deterministic error handling, and clean operational audit trails.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+
+          <!-- Case Study Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+            <!-- Left: Visual Workflow Node Diagram -->
+            <div class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-md node-grid-bg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">SYS-01 // DECISION</span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-status shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-status" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">LIVE</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm my-auto py-gutter-xs">
+                <!-- Node 1 -->
+                <div class="bg-surface-container border border-outline rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">webhook</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Telegram Webhook</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted shrink-0">POST</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="bg-surface-container border border-outline rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">alt_route</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Make.com Router</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted shrink-0">Rules</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 3 & 4 Split -->
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="bg-surface-container border border-outline rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sheets Log</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Synced</span>
+                  </div>
+                  <div class="bg-surface-container border border-emerald-status rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-status">Bot Reply</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">&lt; 2s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Project Details + Metrics + Tags -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                  Stateful Telegram Decision Assistant &amp; Live Sheets Engine
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Two-way workflow connecting Telegram webhooks, Make.com routers, and Google Sheets to evaluate rules and return real-time guidance in under 2 seconds.
+                </p>
+              </div>
+
+              <!-- Metrics -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">EXECUTION SPEED</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-emerald-status tabular-nums">&lt; 2s Latency</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">AUDIT TRAIL</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-on-surface tabular-nums">100% Automated Logging</span>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Make.com</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Telegram API</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Google Sheets</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Webhooks</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">JSON</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+            <!-- Left: Visual Workflow Node Diagram -->
+            <div class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-md node-grid-bg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">SYS-02 // LEAD ROUTER</span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-status shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-status" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">LIVE</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm my-auto py-gutter-xs">
+                <!-- Node 1 -->
+                <div class="bg-surface-container border border-outline rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">input</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Form Webhook</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted shrink-0">JSON</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="bg-surface-container border border-electric-blue rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">neurology</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">OpenAI Scorer</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-blue shrink-0">Intent</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 3 & 4 Split -->
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="bg-surface-container border border-outline rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Sheets CRM</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Logged</span>
+                  </div>
+                  <div class="bg-surface-container border border-emerald-status rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-status">Sales Alert</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">&lt; 60s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Project Details + Metrics + Tags -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                  Automated Lead Enricher, AI Intent Scorer &amp; Sales Router
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Captures form webhooks, scores lead intent with an LLM, logs to Google Sheets CRM, and alerts sales on Telegram under 60 seconds.
+                </p>
+              </div>
+
+              <!-- Metrics -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">SPEED-TO-LEAD</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-emerald-status tabular-nums">4 hrs to &lt; 60s Response</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TEAM CAPACITY</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-on-surface tabular-nums">~6 hrs/wk Saved</span>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Make.com</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">OpenAI API</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Webhooks</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Google Sheets</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Telegram</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+            <!-- Left: Visual Workflow Node Diagram -->
+            <div class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-md node-grid-bg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">SYS-03 // BRIEF</span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-status shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-status" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">07:30</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm my-auto py-gutter-xs">
+                <!-- Node 1 -->
+                <div class="bg-surface-container border border-outline rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">REST APIs &amp; RSS</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0">Cron</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="bg-surface-container border border-outline rounded px-3 py-2.5 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-electric-blue text-title-md shrink-0" aria-hidden="true">filter_alt</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Sheets Dedupe</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted shrink-0">Unique</span>
+                </div>
+
+                <!-- Connector -->
+                <div class="flex justify-center" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="text-outline-strong">
+                    <path d="M8 0V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+
+                <!-- Node 3 & 4 Split -->
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="bg-surface-container border border-electric-blue rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-blue">OpenAI</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">5 Bullets</span>
+                  </div>
+                  <div class="bg-surface-container border border-emerald-status rounded px-2.5 py-2 flex flex-col gap-1">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-status">Dispatch</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">TG + Email</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Project Details + Metrics + Tags -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                  Automated Daily Competitor &amp; Market Intelligence Brief
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Scheduled 7:30 AM Make.com pipeline fetching REST APIs/RSS, deduplicating in Google Sheets, generating a 5-bullet LLM brief, and sending to Telegram &amp; email.
+                </p>
+              </div>
+
+              <!-- Metrics -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">CADENCE</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-emerald-status tabular-nums">Daily 07:30 AM Run</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">RESEARCH TIME</span>
+                  <span data-design-text-token="title-lg" class="font-label text-title-lg text-on-surface tabular-nums">5+ hrs/wk Reclaimed</span>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Make.com</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">REST APIs</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">OpenAI API</span></span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Google Sheets</span></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- How I Work ("Process") -->
+      <section id="process" class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-16 md:py-section border-b border-outline">
+        <div class="flex flex-col gap-gutter-sm mb-10">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-blue uppercase tracking-wider">Engagement Model</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How I Work</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Step 01 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-electric-blue tabular-nums">01</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">01 Workflow Audit</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              We map your manual triggers, API endpoints, edge cases, and data schemas, then lock in a fixed-scope architecture and quote.
+            </p>
+          </article>
+
+          <!-- Step 02 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-electric-blue tabular-nums">02</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">02 Build &amp; Stress-Test</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              I engineer the Make.com scenarios, LLM prompts, and webhook routers with fallback retries, rate-limit guards, and live logging.
+            </p>
+          </article>
+
+          <!-- Step 03 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-electric-blue tabular-nums">03</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">03 Handover &amp; Loom Guide</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              You receive full ownership of every scenario, clean documentation, and a step-by-step Loom walkthrough so your team can operate it confidently.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tech Stack ("Stack") -->
+      <section id="stack" class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-16 md:py-section border-b border-outline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-blue uppercase tracking-wider">Core Tooling</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Tech Stack</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+            Battle-tested orchestration, LLM, and data layers built for maintainability.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-blue shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Make.com</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-status shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Google Sheets</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-blue shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Telegram Bot API</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-status shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">OpenAI / LLMs</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-blue shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">REST APIs &amp; Webhooks</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-blue shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Python</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-status shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">JSON</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-electric-blue shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Airtable</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded px-4 py-3 flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-status shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Notion</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer CTA -->
+      <section id="contact" class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-16 md:py-section">
+        <div class="bg-surface-container border border-outline rounded-lg p-gutter-xl md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Have a repetitive workflow you want automated?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Share your current manual bottleneck and tool stack. I will reply with a clear architecture plan and a fixed-price quote.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <!-- COMPONENT: button-primary -->
+            <a href="mailto:eren@ereniverson.dev" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-electric-blue text-on-electric-blue font-body hover:bg-on-electric-blue-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Send Workflow Brief</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="https://contra.com" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-surface-container-high border border-outline text-on-surface font-body hover:border-outline-strong hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Hire on Contra</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer class="border-t border-outline">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Eren Iverson — AI Workflow &amp; Automation Engineer
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">
+          SYSTEM STATUS: OPERATIONAL
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
